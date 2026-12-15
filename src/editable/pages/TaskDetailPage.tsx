@@ -173,20 +173,10 @@ const reviewsOf = (post: SitePost) => {
 const container = 'mx-auto max-w-[85rem] px-5 sm:px-8 lg:px-10'
 
 function DetailMeta({ post, category, center = false }: { post: SitePost; category?: string; center?: boolean }) {
-  const rating = ratingOf(post)
-  const filled = Math.round(rating)
   return (
     <div className={`mt-4 flex flex-wrap items-center gap-x-3 gap-y-1.5 ${center ? 'justify-center' : ''}`}>
-      <span className="inline-flex items-center gap-[3px]">
-        {[0, 1, 2, 3, 4].map((i) => (
-          <Star key={i} className={`h-[18px] w-[18px] ${i < filled ? 'fill-[var(--slot4-accent)] text-[var(--slot4-accent)]' : 'fill-[var(--editable-border)] text-[var(--editable-border)]'}`} />
-        ))}
-      </span>
-      <span className="text-sm font-semibold text-[var(--slot4-page-text)]">{rating.toFixed(1)}</span>
-      <span className="text-sm text-[var(--slot4-muted-text)]">{reviewsOf(post)} reviews</span>
       {category ? (
         <>
-          <span className="h-1 w-1 rounded-full bg-[var(--slot4-muted-text)] opacity-50" />
           <span className="text-sm text-[var(--slot4-muted-text)]">{category}</span>
         </>
       ) : null}
@@ -198,11 +188,9 @@ function Kicker({ task, children }: { task: TaskKey; children: React.ReactNode }
   const theme = getTaskTheme(task)
   return (
     <span className="inline-flex items-center gap-2 rounded-full border border-[var(--editable-border)] bg-[var(--slot4-surface-bg)] px-3 py-1 text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-[var(--slot4-page-text)]">
-      <span className="h-1.5 w-1.5 rounded-full bg-[var(--slot4-accent)]" />
       {theme.kicker}
       {children ? (
         <>
-          <span className="h-1 w-1 rounded-full bg-[var(--slot4-page-text)]/25" />
           <span className="text-[var(--slot4-muted-text)]">{children}</span>
         </>
       ) : null}
@@ -705,20 +693,6 @@ function ListingDetail({ post, related }: { post: SitePost; related: SitePost[] 
                 </div>
                 <div className="px-3 pb-3 pt-5">
                   <div className="flex items-center gap-2">
-                    <span className="inline-flex items-center gap-[3px]">
-                      {[0, 1, 2, 3, 4].map((i) => (
-                        <Star
-                          key={i}
-                          className={`h-[16px] w-[16px] ${
-                            i < Math.round(rating)
-                              ? 'fill-[var(--slot4-accent)] text-[var(--slot4-accent)]'
-                              : 'fill-[var(--editable-border)] text-[var(--editable-border)]'
-                          }`}
-                        />
-                      ))}
-                    </span>
-                    <span className="text-[0.9375rem] font-semibold">{rating.toFixed(1)}</span>
-                    <span className="text-[0.8125rem] text-[var(--slot4-muted-text)]">({reviews} reviews)</span>
                   </div>
                   <div className="mt-4 flex flex-wrap gap-1.5">
                     {address ? (
